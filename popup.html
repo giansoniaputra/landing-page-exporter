@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Landing Page Exporter</h1>
+    <p class="sub">Simpan halaman aktif lengkap dengan asetnya.</p>
+
+    <fieldset>
+      <legend>Format</legend>
+      <label>
+        <input type="radio" name="mode" value="single" checked />
+        Satu file HTML <span class="hint">(aset di-inline sebagai data URI)</span>
+      </label>
+      <label>
+        <input type="radio" name="mode" value="zip" />
+        Arsip ZIP <span class="hint">(index.html + folder /assets)</span>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Opsi</legend>
+      <label><input type="checkbox" id="includeJs" checked /> Sertakan JavaScript</label>
+      <label>
+        <input type="checkbox" id="inlineJs" /> Tanam isi JS ke HTML
+        <span class="hint">(mode satu file)</span>
+      </label>
+      <label>
+        <input type="checkbox" id="absolutizeLinks" checked /> Jadikan tautan
+        navigasi absolut
+      </label>
+      <label class="row">
+        Batas ukuran per-aset:
+        <input type="number" id="maxMb" value="5" min="0" step="1" /> MB
+      </label>
+    </fieldset>
+
+    <button id="go">Ekspor halaman ini</button>
+
+    <div id="status" class="status" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <div id="statusText"></div>
+    </div>
+    <div id="result" class="result" hidden></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
